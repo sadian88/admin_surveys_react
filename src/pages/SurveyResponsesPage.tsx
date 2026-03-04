@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { getSurveyResponses, getSurvey } from '../api/survey.api';
 import { useAdmin } from '../hooks/useAdmin';
 import type { Survey, SurveyResponse } from '../types';
@@ -43,15 +43,23 @@ export function SurveyResponsesPage() {
 
   return (
     <div className="space-y-6 animate-float-in">
-      <div>
-        <button
-          onClick={() => navigate('/surveys')}
-          className="text-sm text-[#666666] hover:text-[#F37021] flex items-center gap-1 mb-1 transition-colors"
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <button
+            onClick={() => navigate('/surveys')}
+            className="text-sm text-[#666666] hover:text-[#F37021] flex items-center gap-1 mb-1 transition-colors"
+          >
+            ← Volver
+          </button>
+          <h1 className="text-2xl font-bold text-[#1A365D]">Respuestas</h1>
+          <p className="text-sm text-[#666666] mt-1">{survey?.title}</p>
+        </div>
+        <Link
+          to={`/surveys/${id}/tabulation`}
+          className="flex-shrink-0 text-sm font-semibold text-[#F37021] hover:underline mt-7"
         >
-          ← Volver
-        </button>
-        <h1 className="text-2xl font-bold text-[#1A365D]">Respuestas</h1>
-        <p className="text-sm text-[#666666] mt-1">{survey?.title}</p>
+          Ver tabulación →
+        </Link>
       </div>
 
       {/* Stats row */}
@@ -132,7 +140,7 @@ export function SurveyResponsesPage() {
                       const display = Array.isArray(val) ? val.join(', ') : (val ?? '—');
                       return (
                         <div key={q.id} className="grid grid-cols-[1fr_1.2fr] gap-3 text-sm">
-                          <p className="text-[#666666]">{q.text}</p>
+                          <p className="text-[#666666]">{q.label}</p>
                           <p className="text-[#1A365D] font-medium">{String(display)}</p>
                         </div>
                       );

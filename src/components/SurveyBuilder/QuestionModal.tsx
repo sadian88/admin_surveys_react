@@ -13,6 +13,7 @@ interface QuestionModalProps {
 const TYPES: { value: SurveyQuestionType; label: string }[] = [
   { value: 'rating', label: 'Calificación (rating)' },
   { value: 'radio', label: 'Opción única (radio)' },
+  { value: 'select', label: 'Listado desplegable (select)' },
   { value: 'checkbox', label: 'Opción múltiple (checkbox)' },
   { value: 'text', label: 'Texto corto' },
   { value: 'textarea', label: 'Texto largo' },
@@ -23,11 +24,11 @@ const TYPES: { value: SurveyQuestionType; label: string }[] = [
   { value: 'signature', label: 'Firma' },
 ];
 
-const HAS_OPTIONS: SurveyQuestionType[] = ['radio', 'checkbox'];
+const HAS_OPTIONS: SurveyQuestionType[] = ['radio', 'select', 'checkbox'];
 const HAS_RANGE: SurveyQuestionType[] = ['rating'];
 
 function emptyQuestion(): SurveyQuestion {
-  return { id: crypto.randomUUID(), text: '', type: 'text', required: false };
+  return { id: crypto.randomUUID(), label: '', type: 'text', required: false };
 }
 
 const INPUT_CLS =
@@ -60,7 +61,7 @@ export function QuestionModal({ open, initial, allQuestions, onSave, onClose }: 
   }
 
   function handleSave() {
-    if (!q.text.trim()) return;
+    if (!(q.label ?? '').trim()) return;
     onSave(q);
   }
 
@@ -76,17 +77,31 @@ export function QuestionModal({ open, initial, allQuestions, onSave, onClose }: 
           </DialogTitle>
 
           <div className="space-y-4">
-            {/* Texto */}
+            {/* Label */}
             <div>
               <label className={LABEL_CLS}>Texto de la pregunta *</label>
               <textarea
                 rows={2}
                 className={INPUT_CLS + ' resize-none'}
                 placeholder="¿Cómo calificarías...?"
-                value={q.text}
-                onChange={(e) => update({ text: e.target.value })}
+                value={q.label ?? ''}
+                onChange={(e) => update({ label: e.target.value })}
               />
             </div>
+
+            {/* Placeholder */}
+            {['text', 'textarea', 'email', 'number'].includes(q.type) && (
+              <div>
+                <label className={LABEL_CLS}>Placeholder (opcional)</label>
+                <input
+                  type="text"
+                  className={INPUT_CLS}
+                  placeholder="Ej: Ingrese su respuesta..."
+                  value={q.placeholder ?? ''}
+                  onChange={(e) => update({ placeholder: e.target.value || undefined })}
+                />
+              </div>
+            )}
 
             {/* Tipo */}
             <div>
@@ -182,7 +197,7 @@ export function QuestionModal({ open, initial, allQuestions, onSave, onClose }: 
                   >
                     <option value="">Sin dependencia</option>
                     {otherQuestions.map((oq) => (
-                      <option key={oq.id} value={oq.id}>{oq.text || `[${oq.id.slice(0, 8)}]`}</option>
+                      <option key={oq.id} value={oq.id}>{oq.label || `[${oq.id.slice(0, 8)}]`}</option>
                     ))}
                   </select>
                   {q.dependency?.parentQuestionId && (
@@ -221,7 +236,7 @@ export function QuestionModal({ open, initial, allQuestions, onSave, onClose }: 
             </button>
             <button
               onClick={handleSave}
-              disabled={!q.text.trim()}
+              disabled={!(q.label ?? '').trim()}
               className="px-4 py-2 rounded-xl bg-[#F37021] text-white text-sm font-bold shadow-[0_4px_12px_rgba(243,112,33,0.35)] hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0"
             >
               {initial ? 'Guardar cambios' : 'Agregar pregunta'}

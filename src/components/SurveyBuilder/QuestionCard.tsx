@@ -13,6 +13,7 @@ interface QuestionCardProps {
 const TYPE_LABELS: Record<string, string> = {
   rating: 'Calificación',
   radio: 'Opción única',
+  select: 'Listado',
   checkbox: 'Opción múltiple',
   text: 'Texto',
   textarea: 'Texto largo',
@@ -31,7 +32,7 @@ export function QuestionCard({ question, index, total, onEdit, onDelete, onMoveU
 
       {/* Text + type */}
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-[#1A365D] truncate">{question.text || '(sin texto)'}</p>
+        <p className="text-sm font-medium text-[#1A365D] truncate">{question.label || '(sin texto)'}</p>
         <div className="flex items-center gap-2 mt-0.5">
           <span className="text-[10px] font-semibold bg-[rgba(243,112,33,0.12)] text-[#F37021] px-2 py-0.5 rounded-full">
             {TYPE_LABELS[question.type] ?? question.type}

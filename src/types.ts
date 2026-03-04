@@ -31,6 +31,7 @@ export interface DashboardStats {
 export type SurveyQuestionType =
   | 'rating'
   | 'radio'
+  | 'select'
   | 'checkbox'
   | 'text'
   | 'email'
@@ -52,9 +53,10 @@ export interface SurveyQuestionDependency {
 
 export interface SurveyQuestion {
   id: string;
-  text: string;
+  label: string;
   type: SurveyQuestionType;
   required?: boolean;
+  placeholder?: string;
   options?: SurveyOption[];
   min?: number;
   max?: number;
@@ -63,11 +65,14 @@ export interface SurveyQuestion {
 }
 
 export interface SurveySection {
+  id?: string;
   title: string;
   questions: SurveyQuestion[];
 }
 
 export interface SurveyConfig {
+  title?: string;
+  description?: string;
   sections: SurveySection[];
 }
 
