@@ -27,10 +27,15 @@ export function SurveyResponsesPage() {
   const allQuestions = survey?.config?.sections?.flatMap((s) => s.questions) ?? [];
 
   const filtered = query.trim()
-    ? responses.filter((r) =>
-        String(r.attendeeId).includes(query) ||
-        Object.values(r.answers).some((v) => String(v).toLowerCase().includes(query.toLowerCase())),
-      )
+    ? responses.filter((r) => {
+        const q = query.toLowerCase();
+        return (
+          r.attendee?.fullName.toLowerCase().includes(q) ||
+          r.attendee?.documentNumber.toLowerCase().includes(q) ||
+          String(r.attendeeId).includes(q) ||
+          Object.values(r.answers).some((v) => String(v).toLowerCase().includes(q))
+        );
+      })
     : responses;
 
   if (loading) {
@@ -104,12 +109,17 @@ export function SurveyResponsesPage() {
               onClick={() => setExpanded(expanded === r.id ? null : r.id)}
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-[#1A365D] flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-                  #{r.attendeeId}
+                <div className="w-8 h-8 rounded-full bg-[#1A365D] flex items-center justify-center text-white text-xs font-bold flex-shrink-0 uppercase">
+                  {r.attendee?.fullName
+                    ? r.attendee.fullName.split(' ').slice(0, 2).map((w) => w[0]).join('')
+                    : '#'}
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#1A365D]">Participante #{r.attendeeId}</p>
+                  <p className="text-sm font-semibold text-[#1A365D]">
+                    {r.attendee?.fullName ?? `Participante #${r.attendeeId}`}
+                  </p>
                   <p className="text-xs text-[#999999]">
+                    {r.attendee?.documentNumber && <span className="mr-2">CC: {r.attendee.documentNumber}</span>}
                     {new Date(r.updatedAt).toLocaleString('es-CO')}
                   </p>
                 </div>

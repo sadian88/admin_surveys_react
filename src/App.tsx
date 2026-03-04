@@ -8,6 +8,7 @@ import { SurveysPage } from './pages/SurveysPage';
 import { SurveyEditorPage } from './pages/SurveyEditorPage';
 import { SurveyResponsesPage } from './pages/SurveyResponsesPage';
 import { SurveyTabulationPage } from './pages/SurveyTabulationPage';
+import { SurveyAssignPage } from './pages/SurveyAssignPage';
 import { RegistrationsPage } from './pages/RegistrationsPage';
 import { RegistrationDetailPage } from './pages/RegistrationDetailPage';
 import { AttendeesPage } from './pages/AttendeesPage';
@@ -31,6 +32,7 @@ export default function App() {
               <Route path="/surveys/:id/edit" element={<SurveyEditorPage />} />
               <Route path="/surveys/:id/responses" element={<SurveyResponsesPage />} />
               <Route path="/surveys/:id/tabulation" element={<SurveyTabulationPage />} />
+              <Route path="/surveys/:id/assign" element={<SurveyAssignPage />} />
 
               <Route path="/registrations" element={<RegistrationsPage />} />
               <Route path="/registrations/:id" element={<RegistrationDetailPage />} />

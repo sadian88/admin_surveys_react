@@ -37,12 +37,28 @@ export async function updateSurvey(
   return res.json();
 }
 
-export async function toggleSurveyStatus(id: number, token: string): Promise<Survey> {
-  const res = await authFetch(`${BASE}/${id}/status`, token, { method: 'PATCH' });
+export async function toggleSurveyStatus(id: number, isActive: boolean, token: string): Promise<Survey> {
+  const res = await authFetch(`${BASE}/${id}/status`, token, {
+    method: 'PATCH',
+    body: JSON.stringify({ isActive }),
+  });
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
     throw new Error(body?.message ?? 'toggleStatus failed');
   }
+  return res.json();
+}
+
+export async function assignSurvey(
+  surveyId: number,
+  attendeeIds: number[],
+  token: string,
+): Promise<{ assigned: number; skipped: number }> {
+  const res = await authFetch(`${BASE}/${surveyId}/assign`, token, {
+    method: 'POST',
+    body: JSON.stringify({ attendeeIds }),
+  });
+  if (!res.ok) throw new Error('assignSurvey failed');
   return res.json();
 }
 
